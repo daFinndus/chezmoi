@@ -79,26 +79,26 @@ Popup {
         Column {
             width: rootColumn.width
 
-            visible: Bluetooth.devices.filter(device => device.connected).length > 0
+            visible: Bluetooth.devices.filter(device => device.connected == "yes").length > 0
 
             Separator {}
 
             Section {
                 title: "Connected"
-                object: Bluetooth.devices.filter(device => device.connected)
+                object: Bluetooth.devices.filter(device => device.connected == "yes")
             }
         }
 
         Column {
             width: rootColumn.width
 
-            visible: Bluetooth.devices.filter(device => !device.connected).length > 0
+            visible: Bluetooth.devices.filter(device => device.connected == "no").length > 0
 
             Separator {}
 
             Section {
                 title: "Discovered"
-                object: Bluetooth.devices.filter(device => !device.connected)
+                object: Bluetooth.devices.filter(device => device.connected == "no")
             }
         }
     }
@@ -135,7 +135,7 @@ Popup {
                     height: 32
 
                     text: modelData.name
-                    active: modelData.connected
+                    active: modelData.connected == "yes"
 
                     feedback: "Connecting..."
 
