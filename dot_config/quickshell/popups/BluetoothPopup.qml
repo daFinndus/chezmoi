@@ -121,25 +121,39 @@ Popup {
             text: section.title
         }
 
-        Column {
-            spacing: Themes.paddingSize
+        Flickable {
+            id: flickableArea
 
-            Repeater {
-                id: repeater
+            property int visibleDevices: Math.min(section.object.length, 6)
 
-                model: section.object
-                delegate: Button {
-                    required property var modelData
+            width: rootColumn.width
+            height: 32 * flickableArea.visibleDevices
 
-                    width: rootColumn.width
-                    height: 32
+            contentWidth: rootColumn.width
+            contentHeight: (32 + Themes.paddingSize) * section.object.length
 
-                    text: modelData.name
-                    active: modelData.connected == "yes"
+            clip: true
 
-                    feedback: "Connecting..."
+            Column {
+                spacing: Themes.paddingSize
 
-                    onClick: () => Bluetooth.connectDevice(modelData.address)
+                Repeater {
+                    id: repeater
+
+                    model: section.object
+                    delegate: Button {
+                        required property var modelData
+
+                        width: rootColumn.width
+                        height: 32
+
+                        text: modelData.name
+                        active: modelData.connected == "yes"
+
+                        feedback: "Connecting..."
+
+                        onClick: () => Bluetooth.connectDevice(modelData.address)
+                    }
                 }
             }
         }
