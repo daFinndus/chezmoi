@@ -47,7 +47,6 @@ Singleton {
             onStreamFinished: {
                 if (this.text != "") {
                     root.battery = JSON.parse(this.text.trim());
-                    Globals.logDebug("Battery length is now: " + root.battery.length);
                 }
             }
         }
